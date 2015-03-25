@@ -18,10 +18,7 @@ public partial class App : Application
             new string[0]).Wait();
         GraphicsCore.Initialize(TargetHardware.Direct3D11, false);
     }
-
-    protected override void OnActivated(EventArgs e)
-    {
-        base.OnActivated(e);
-    }
 }
 ´´´
+As you see here, we give some Assemblies to the FrozenSkyApplication objects. FrozenSky needs these objects for internal type queries. The bad thing here is the synchronous Wait call. I use this one because we must have all things initialized before the first 3d-view opens. Clearly, not the best solution for WPF, but for now it does its Job. 
+_Note_: Using GraphicsCore.Initialize you can tell FrozenSky which hardware we want to run on and whether the debug mode is active or not.
