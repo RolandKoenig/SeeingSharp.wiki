@@ -26,65 +26,65 @@ __Note__: Using GraphicsCore.Initialize you can tell FrozenSky which hardware we
 
 Initialization for Win.Forms looks just like the code above. On WinRT things look a bit different because there we can use the async-await pattern correctly. Just read the next sample code.
 ```csharp
-    public sealed partial class App : Application
+public sealed partial class App : Application
+{
+    public App()
     {
-        public App()
-        {
-            this.InitializeComponent();
-        }
+        this.InitializeComponent();
+    }
 
-        protected override async void OnLaunched(LaunchActivatedEventArgs e)
+    protected override async void OnLaunched(LaunchActivatedEventArgs e)
+    {
+        // Initialize application and graphics
+        Exception initException = null;
+        if (!FrozenSkyApplication.IsInitialized)
         {
-            // Initialize application and graphics
-            Exception initException = null;
-            if (!FrozenSkyApplication.IsInitialized)
-            {
-                await FrozenSkyApplication.InitializeAsync(
-                    this.GetType().GetTypeInfo().Assembly,
-                    new Assembly[]
-                    {
-                        typeof(FrozenSkyApplication).GetTypeInfo().Assembly,
-                        typeof(GraphicsCore).GetTypeInfo().Assembly
-                    },
-                    new string[] { e.Arguments });
-                try
+            await FrozenSkyApplication.InitializeAsync(
+                this.GetType().GetTypeInfo().Assembly,
+                new Assembly[]
                 {
-                    GraphicsCore.Initialize(
-                        TargetHardware.Direct3D11,
-                        false);
+                    typeof(FrozenSkyApplication).GetTypeInfo().Assembly,
+                    typeof(GraphicsCore).GetTypeInfo().Assembly
+                },
+                new string[] { e.Arguments });
+            try
+            {
+                GraphicsCore.Initialize(
+                    TargetHardware.Direct3D11,
+                    false);
 
 #if WINDOWS_APP
-                    // Force high texture quality on tablet devices
-                    foreach(EngineDevice actDevice in GraphicsCore.Current.LoadedDevices)
-                    {
-                        if (actDevice.IsSoftware) { continue; }
-                        actDevice.Configuration.TextureQuality = TextureQuality.Hight;
-                    }
-#endif
-                }
-                catch (Exception ex) 
+                // Force high texture quality on tablet devices
+                foreach(EngineDevice actDevice in GraphicsCore.Current.LoadedDevices)
                 {
-                    initException = ex;
+                    if (actDevice.IsSoftware) { continue; }
+                    actDevice.Configuration.TextureQuality = TextureQuality.Hight;
                 }
+#endif
             }
-
-            // Create the main game page and associate it withe the main window
-            if (initException == null)
+            catch (Exception ex) 
             {
-                MainGamePage gamePage = new MainGamePage();
-                Window.Current.Content = gamePage;
+                initException = ex;
             }
-            else
-            {
-                ExceptionInfo exInfo = new ExceptionInfo(initException);
-
-                DummyPage exceptionPage = new DummyPage();
-                exceptionPage.DataContext = exInfo;
-                Window.Current.Content = exceptionPage;
-            }
-
-            // Ensure that the main window is activated
-            Window.Current.Activate();
         }
+
+        // Create the main game page and associate it withe the main window
+        if (initException == null)
+        {
+            MainGamePage gamePage = new MainGamePage();
+            Window.Current.Content = gamePage;
+        }
+        else
+        {
+            ExceptionInfo exInfo = new ExceptionInfo(initException);
+
+            DummyPage exceptionPage = new DummyPage();
+            exceptionPage.DataContext = exInfo;
+            Window.Current.Content = exceptionPage;
+        }
+
+        // Ensure that the main window is activated
+        Window.Current.Activate();
     }
+}
 ```
