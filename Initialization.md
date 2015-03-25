@@ -20,11 +20,11 @@ public partial class App : Application
     }
 }
 ```
-As you see here, we give some Assemblies to the FrozenSkyApplication objects. FrozenSky needs these objects for internal type queries. The bad thing here is the synchronous Wait call. I use this one because we must have all things initialized before the first 3d-view opens. Clearly, not the best solution for WPF, but for now it does its Job. 
+As you see here, we give some Assemblies to the FrozenSkyApplication object. FrozenSky needs these objects for internal type queries. The bad thing here is the synchronous Wait call. I use this one because we must have all things initialized before the first 3d-view opens. Clearly, not the best solution for WPF, but for now it does its Job. 
 
 __Note__: Using GraphicsCore.Initialize you can tell FrozenSky which hardware we want to run on and whether the debug mode is active or not.
 
-Initialization for Win.Forms looks just like the code above. On WinRT things look a bit different because there we can use the async-await pattern correctly. Just read the next sample code.
+Initialization for Win.Forms looks just like the code above. On WinRT things are a bit different because there we can use the async-await pattern correctly. Just read the next sample code.
 ```csharp
 public sealed partial class App : Application
 {
