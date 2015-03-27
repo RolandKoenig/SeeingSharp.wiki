@@ -10,4 +10,5 @@ Just like the above one exception one thing: You have to use the FrozenSkyRender
 You have two options on WinRT to host FrozenSky content:
 * Use the SwapChainBackgroundPanel
 * Use the SwapChainPanel
+
 Both are equal to the solutions on WPF/WinRT with some small differences. These panels here are both inherited from Grid, so you can place more child control directly on them. If you use SwapChainBackgroundPanel, then please note that this one can only be on the TopLevel location of your Xamls stack! SwapChainPanel came with Windows 8.1 and removes this restriction. All other things work on WinRT just like on the other platforms. 
