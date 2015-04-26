@@ -1,13 +1,13 @@
 # Use the renderer in different UI technologies
 ## Windows.Forms
-Here you can simply use the FrozenSkyRendererControl. Drag it onto your UserControl or Form and place it as you like. The control initializes itself automatically when the control is displayed. Ready.. that's it. 
-After done so, you can access/change the Scene and Camera directly on the FrozenSkyRendererControl. Do also look at the RenderLoop property because it contains some additional functionalities like Picking, taking Screenshots and such like.
+Here you can simply use the SeeingSharpRendererControl. Drag it onto your UserControl or Form and place it as you like. The control initializes itself automatically when the control is displayed. Ready.. that's it. 
+After done so, you can access/change the Scene and Camera directly on the SeeingSharpRendererControl. Do also look at the RenderLoop property because it contains some additional functionalities like Picking, taking Screenshots and such like.
 
 ## WPF
-Just like the above one exception one thing: You have to use the FrozenSkyRendererElement here, which integrates directly into the rendering process of WPF.
+Just like the above one exception one thing: You have to use the SeeingSharpRendererElement here, which integrates directly into the rendering process of WPF.
 
 ## WinRT
-You have two options on WinRT to host FrozenSky content:
+You have two options on WinRT to host Seeing# content:
 * Use the SwapChainBackgroundPanel
 * Use the SwapChainPanel
 
