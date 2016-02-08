@@ -1,4 +1,10 @@
 # Use the renderer in different UI technologies
+Regardless which UI framework you use, you have always specific controls (like SeeingSharpRendererControl in Windows.Forms). All these controls reference to a corresponding RenderLoop object, which is a common abstraction for each view. Most of the synchronization between UI and rendering is done here. One example: If you want to check which object is currently below the curser, you use the method PickObjectAsync of the RenderLoop class. One additional example: You want to update/change the scene or camera which is bound to your view? Use the properties of the RenderLoop for that.
+
+Each view control like SeingSharpRendererControl creates its corresponding RenderLoop automatically for you. Additionally, by default a new Scene and a new Camera is created per RenderLoop, but you are free to exchange them.
+
+![Binding of view specific controls to the rendering engine](https://github.com/RolandKoenig/SeeingSharp/blob/master/Misc/WikiImages/SeeingSharp_Views_RenderLoop.png?raw=true)
+
 ## Windows.Forms
 Here you can simply use the SeeingSharpRendererControl. Drag it onto your UserControl or Form and place it as you like. The control initializes itself automatically when the control is displayed. Ready.. that's it. 
 After done so, you can access/change the Scene and Camera directly on the SeeingSharpRendererControl. Do also look at the RenderLoop property because it contains some additional functionalities like Picking, taking Screenshots and such like.
