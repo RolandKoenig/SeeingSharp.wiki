@@ -1,5 +1,5 @@
 # Automatic initialization
-The following steps are done automatically with default settings if you load any 3D view or such like. So you need only to do them if you want to change initialization settings. 
+The following steps are done automatically with default settings if you load any 3D view or such like. So you need only to do them if you want to change initialization settings. A sample scenario would be that you want to enable debug mode of Direct3D.
 
 # Initialization
 There are two things that must be initialized before we can display any 3d graphics using Seeing#. The first one is the global SeeingSharpApplication object. This one is like a baseline for all Seeing# components and manages things like all bootstrappers, application services, automatic type search, singletons and such like. The second global object that we have to initialize is the GraphicsCore. Just like it sounds, this one is the core component of the Graphics Engine and manages available graphics devices and the rendering loop.
@@ -19,13 +19,11 @@ public partial class App : Application
                 typeof(GraphicsCore).Assembly
             },
             new string[0]).Wait();
-        GraphicsCore.Initialize(TargetHardware.Direct3D11, false);
+        GraphicsCore.Initialize();
     }
 }
 ```
 As you see here, we give some Assemblies to the SeeingSharpApplication object. Seeing# needs these objects for internal type queries. The bad thing here is the synchronous Wait call. I use this one because we must have all things initialized before the first 3d-view opens. Clearly, not the best solution for WPF, but for now it does its Job. 
-
-__Note__: Using GraphicsCore.Initialize you can tell Seeing# which hardware we want to run on and whether the debug mode is active or not.
 
 Initialization for Win.Forms looks just like the code above. On WinRT things are a bit different because there we can use the async-await pattern correctly. Just read the next sample code.
 ```csharp
@@ -52,9 +50,7 @@ public sealed partial class App : Application
                 new string[] { e.Arguments });
             try
             {
-                GraphicsCore.Initialize(
-                    TargetHardware.Direct3D11,
-                    false);
+                GraphicsCore.Initialize();
 
 #if WINDOWS_APP
                 // Force high texture quality on tablet devices
