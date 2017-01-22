@@ -1,3 +1,6 @@
+# Automatic initialization
+The following steps are done automatically with default settings if you load any 3D view or such like. So you need only to do them if you want to change initialization settings. 
+
 # Initialization
 There are two things that must be initialized before we can display any 3d graphics using Seeing#. The first one is the global SeeingSharpApplication object. This one is like a baseline for all Seeing# components and manages things like all bootstrappers, application services, automatic type search, singletons and such like. The second global object that we have to initialize is the GraphicsCore. Just like it sounds, this one is the core component of the Graphics Engine and manages available graphics devices and the rendering loop.
 
